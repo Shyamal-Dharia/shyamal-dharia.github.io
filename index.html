@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            document.querySelector('meta[name="color-scheme"]').content =
+                localStorage.getItem("color-scheme") ?? "light dark";
+        } catch {}
+    </script>
     <title>Shyamal Dharia</title>
     <meta
         name="description"
@@ -14,21 +21,60 @@
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
     >
-    <link rel="stylesheet" href="./styles/general.css?v=2">
-    <link rel="stylesheet" href="./styles/publication.css?v=2">
+    <link rel="stylesheet" href="./styles/general.css?v=4">
+    <link rel="stylesheet" href="./styles/publication.css?v=4">
 </head>
 <body>
+    <a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="#main-heading">Shyamal Dharia</a>
+            <div class="topbar-controls">
+                <nav class="topbar-nav" aria-label="Primary">
+                    <a href="#publications">Publications</a>
+                    <a href="#translation">Translation &amp; IP</a>
+                    <a href="#news">News</a>
+                    <a href="./documents/Dharia_CV_2026.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+                </nav>
+                <button type="button" class="theme-toggle" id="theme-toggle">
+                    <span class="theme-opt-dark">
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                        <span>Dark<span class="visually-hidden"> theme</span></span>
+                    </span>
+                    <span class="theme-opt-light">
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <span>Light<span class="visually-hidden"> theme</span></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
     <main class="page-shell">
-        <header class="hero">
-            <img
-                class="profile-picture"
-                src="./assets/profile-picture/img_2.jpeg"
-                alt="Portrait of Shyamal Dharia"
-                width="760"
-                height="760"
-            >
+        <section class="hero" aria-labelledby="main-heading">
+            <picture class="hero-portrait">
+                <source
+                    type="image/webp"
+                    srcset="./assets/profile-picture/img-184.webp 184w, ./assets/profile-picture/img-368.webp 368w"
+                    sizes="(max-width: 760px) 132px, 184px"
+                >
+                <img
+                    class="profile-picture"
+                    src="./assets/profile-picture/img_2.jpeg"
+                    alt="Portrait of Shyamal Dharia"
+                    width="184"
+                    height="184"
+                    fetchpriority="high"
+                >
+            </picture>
             <div class="hero-copy">
-                <h1>Shyamal Dharia</h1>
+                <h1 id="main-heading" tabindex="-1">Shyamal Dharia</h1>
                 <p class="hero-role">Senior Research Assistant &middot; The University of Winnipeg</p>
                 <p class="hero-summary">
                     I am a Senior Research Assistant at
@@ -39,7 +85,7 @@
                     <a href="https://www.uwinnipeg.ca/psychology/faculty-staff/stephen-smith.html#" target="_blank" rel="noopener noreferrer">Dr. Stephen D. Smith</a>.
                     I work on machine learning for brain data, building representations that generalize across datasets, sites, and recording conditions, and models efficient enough to run on edge hardware.
                 </p>
-                <ul class="focus-list">
+                <ul class="focus-list" role="list">
                     <li>
                         <strong>Self-supervised learning</strong> &mdash;
                         joint-embedding predictive architectures (JEPA) for zero-shot harmonization of multi-site neuroimaging data.
@@ -61,12 +107,13 @@
                     <a href="mailto:shyamaldharia2@gmail.com">Email</a>
                     <a href="https://scholar.google.ca/citations?user=99SMpjYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
                     <a href="https://github.com/Shyamal-Dharia" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://orcid.org/0009-0001-1956-8726" target="_blank" rel="noopener noreferrer">ORCID</a>
                     <a href="https://www.linkedin.com/in/shyamaldharia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </nav>
             </div>
-        </header>
+        </section>
 
-        <section class="section" aria-labelledby="publications-heading">
+        <section class="section" id="publications" aria-labelledby="publications-heading">
             <div class="section-head">
                 <h2 id="publications-heading" class="section-heading">Publications</h2>
                 <a class="section-aside" href="https://scholar.google.ca/citations?user=99SMpjYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
@@ -74,231 +121,509 @@
                 </a>
             </div>
 
-            <h3 class="publication-subheading">Selected</h3>
-            <div class="publication-list">
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/diff-logic_EEG.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/difflogic-eeg.webp"
-                            alt="Visualization for differentiable logic gate networks for low-latency EEG classification"
-                            width="640"
-                            height="189"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://proceedings.mlr.press/v318/dharia26a.html" target="_blank" rel="noopener noreferrer">Differentiable Logic Gate Networks for Low-Latency EEG Classification on Edge Devices</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Smith, S.&nbsp;D., Valderrama Cuadros, C.&nbsp;E.</p>
-                        <p class="pub-venue"><em>Canadian AI Conference</em>, 2026 &middot; <span class="pub-award">Best Paper Award</span> &middot; Oral</p>
-                        <p class="pub-tldr">Compiles EEG classifiers into Boolean circuits that run on bitwise CPU operations: 80.2% macro-F1 on dementia screening (6.8% above a matched MLP) and up to 2.9&times; faster inference on a 7&nbsp;W Jetson Orin Nano.</p>
-                        <p class="pub-links">
-                            <a href="https://proceedings.mlr.press/v318/dharia26a.html" target="_blank" rel="noopener noreferrer">Paper</a>
-                            <a href="https://github.com/Shyamal-Dharia/eeg-difflogic" target="_blank" rel="noopener noreferrer">Code</a>
-                        </p>
-                    </div>
-                </article>
+            <div class="pub-filters" role="toolbar" aria-label="Filter publications by research area">
+                <button type="button" class="pub-filter-btn" data-filter="all" aria-pressed="true">
+                    All <span class="filter-count" aria-hidden="true">11</span>
+                </button>
+                <button type="button" class="pub-filter-btn" data-filter="edge" aria-pressed="false">
+                    Edge &amp; DiffLogic <span class="filter-count" aria-hidden="true">2</span>
+                </button>
+                <button type="button" class="pub-filter-btn" data-filter="alzheimers" aria-pressed="false">
+                    Alzheimer's &amp; Risk <span class="filter-count" aria-hidden="true">5</span>
+                </button>
+                <button type="button" class="pub-filter-btn" data-filter="affect" aria-pressed="false">
+                    Synchrony &amp; Emotion <span class="filter-count" aria-hidden="true">6</span>
+                </button>
+            </div>
+            <p class="visually-hidden" id="pub-filter-status" role="status"></p>
 
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/Dwell-Time.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/dwell-time.webp"
-                            alt="Visualization from APOE and PICALM dynamic functional connectivity dwell-time study"
-                            width="640"
-                            height="192"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="http://iopscience.iop.org/article/10.1088/1741-2552/ae4926" target="_blank" rel="noopener noreferrer">Exploring the interaction of APOE-&epsilon;4 and PICALM rs3851179 with dynamic functional connectivity in healthy middle-aged adults at risk for Alzheimer's disease</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.</strong>, Valderrama, C.&nbsp;E., Liu, Q., Smith, S.&nbsp;D.</p>
-                        <p class="pub-venue"><em>Journal of Neural Engineering</em>, 2026</p>
-                        <p class="pub-tldr">Cognitively healthy adults carrying APOE-&epsilon;4 spend significantly less time in left-hemisphere hub connectivity states in resting-state fMRI, a candidate marker of Alzheimer's risk before symptoms appear.</p>
-                        <p class="pub-links">
-                            <a href="http://iopscience.iop.org/article/10.1088/1741-2552/ae4926" target="_blank" rel="noopener noreferrer">Paper</a>
-                            <a href="https://github.com/Shyamal-Dharia/APOE-PICALM-dFC-dwell-time.git" target="_blank" rel="noopener noreferrer">Code</a>
-                        </p>
-                    </div>
-                </article>
+            <div class="publication-group">
+                <h3 class="publication-subheading">Selected</h3>
+                <div class="publication-list">
+                    <article class="publication" data-topics="edge alzheimers">
+                        <a class="pub-thumb" href="./assets/publications/diff-logic_EEG.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/difflogic-eeg.webp"
+                                alt="Visualization for differentiable logic gate networks for low-latency EEG classification"
+                                width="640"
+                                height="189"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-difflogic">
+                                <a href="https://proceedings.mlr.press/v318/dharia26a.html" target="_blank" rel="noopener noreferrer">Differentiable Logic Gate Networks for Low-Latency EEG Classification on Edge Devices</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Smith, S.&nbsp;D., Valderrama Cuadros, C.&nbsp;E.</p>
+                            <p class="pub-venue"><em>Canadian AI Conference</em>, 2026 &middot; <span class="pub-award">Best Paper Award</span> &middot; Oral</p>
+                            <p class="pub-tldr">Compiles EEG classifiers into Boolean circuits that run on bitwise CPU operations: 80.2% macro-F1 on dementia screening (6.8% above a matched MLP) and up to 2.9&times; faster inference on a 7&nbsp;W Jetson Orin Nano.</p>
+                            <p class="pub-links">
+                                <a id="pub-difflogic-paper" href="https://proceedings.mlr.press/v318/dharia26a.html" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-difflogic-paper pub-difflogic">Paper</a>
+                                <a id="pub-difflogic-code" href="https://github.com/Shyamal-Dharia/eeg-difflogic" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-difflogic-code pub-difflogic">Code</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-difflogic-bib" command="--copy" commandfor="bib-difflogic" aria-labelledby="pub-difflogic-bib pub-difflogic">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-difflogic" hidden>@inproceedings{dharia2026difflogic,
+  title     = {Differentiable Logic Gate Networks for Low-Latency {EEG} Classification on Edge Devices},
+  author    = {Dharia, Shyamal Y. and Smith, Stephen D. and Valderrama Cuadros, Camilo E.},
+  booktitle = {Proceedings of the 39th Canadian Conference on Artificial Intelligence},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {318},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v318/dharia26a.html}
+}</pre>
+                        </div>
+                    </article>
 
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/AD_gene.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/ad-gene.webp"
-                            alt="Visualization for EEG and psychometric modeling of Alzheimer's genetic risk"
-                            width="640"
-                            height="326"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://doi.org/10.1109/JBHI.2025.3639217" target="_blank" rel="noopener noreferrer">A Novel Approach for the Early Identification of Genetic Risk Factors for Alzheimer's Disease Using EEG and Psychometric Data</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Liu, Q., Smith, S.&nbsp;D., Valderrama Cuadros, C.&nbsp;E.</p>
-                        <p class="pub-venue"><em>IEEE Journal of Biomedical and Health Informatics</em>, 2025</p>
-                        <p class="pub-tldr">A CNN on EEG and psychometric scores predicts Alzheimer's genetic risk without a genetic test (72.2% F1 for non-carriers vs. APOE-&epsilon;4/PICALM risk carriers); Grad-CAM shows EEG features carry most of the signal.</p>
-                        <p class="pub-note">
-                            Figure note: the illustration featuring a face with an EEG headset was designed by Vansh Patel (arguably the best-designed part of the paper).
-                        </p>
-                        <p class="pub-links">
-                            <a href="https://doi.org/10.1109/JBHI.2025.3639217" target="_blank" rel="noopener noreferrer">Paper</a>
-                            <a href="https://github.com/Shyamal-Dharia/EEG-Genes-AD" target="_blank" rel="noopener noreferrer">Code</a>
-                        </p>
-                    </div>
-                </article>
+                    <article class="publication" data-topics="affect">
+                        <a class="pub-thumb" href="./assets/publications/isfc-eeg.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/isfc-eeg.webp"
+                                alt="Workflow for inter-subject EEG synchrony analysis across seven SEED datasets"
+                                width="640"
+                                height="504"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-isfc-eeg">
+                                <a href="https://doi.org/10.1088/1741-2552/aecba8" target="_blank" rel="noopener noreferrer">Identifying Synchronized EEG Patterns Across Individuals and Datasets During Emotional Audiovisual Stimulation</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Smith, S.&nbsp;D., Valderrama, C.&nbsp;E.</p>
+                            <p class="pub-venue"><em>Journal of Neural Engineering</em>, 2026</p>
+                            <p class="pub-tldr">Across seven SEED datasets (102 participants, four language groups), high-arousal emotional films evoke consistent between-viewer beta synchrony (+0.032 ISC) while lowering within-viewer alpha coupling (&minus;0.031 |FC|).</p>
+                            <p class="pub-links">
+                                <a id="pub-isfc-eeg-paper" href="https://doi.org/10.1088/1741-2552/aecba8" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-isfc-eeg-paper pub-isfc-eeg">Paper</a>
+                                <a id="pub-isfc-eeg-code" href="https://github.com/Shyamal-Dharia/isfc-eeg" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-isfc-eeg-code pub-isfc-eeg">Code</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-isfc-eeg-bib" command="--copy" commandfor="bib-isfc-eeg" aria-labelledby="pub-isfc-eeg-bib pub-isfc-eeg">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-isfc-eeg" hidden>@article{dharia2026synchronized,
+  title   = {Identifying Synchronized {EEG} Patterns Across Individuals and Datasets During Emotional Audiovisual Stimulation},
+  author  = {Dharia, Shyamal Y. and Smith, Stephen D. and Valderrama, Camilo E.},
+  journal = {Journal of Neural Engineering},
+  year    = {2026},
+  doi     = {10.1088/1741-2552/aecba8}
+}</pre>
+                        </div>
+                    </article>
 
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/ASMR.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/asmr.webp"
-                            alt="Visualization for ASMR biomarker analysis using resting-state EEG"
-                            width="640"
-                            height="290"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://doi.org/10.1109/JBHI.2025.3612301" target="_blank" rel="noopener noreferrer">Fractal Dimension of Resting-State EEG as a Biomarker for Autonomous Sensory Meridian Response (ASMR)</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Valderrama Cuadros, C.&nbsp;E., Liu, Q., Fredborg, B.&nbsp;K., Desroches, A.&nbsp;S., Smith, S.&nbsp;D.</p>
-                        <p class="pub-venue"><em>IEEE Journal of Biomedical and Health Informatics</em>, 2025 &middot; Oral at BHI 2025</p>
-                        <p class="pub-tldr">ASMR-sensitive people show a distinct resting-state EEG signature (lower delta/theta and higher alpha fractal complexity), which a Transformer uses to identify them at 82.6% F1.</p>
-                        <p class="pub-links">
-                            <a href="https://doi.org/10.1109/JBHI.2025.3612301" target="_blank" rel="noopener noreferrer">Paper</a>
-                            <a href="https://github.com/Shyamal-Dharia/Fractal-Dimension-of-Resting-State-EEG-as-a-Biomarker-for-Autonomous-Sensory-Meridian-Response-ASMR-/tree/main" target="_blank" rel="noopener noreferrer">Code</a>
-                        </p>
-                    </div>
-                </article>
+                    <article class="publication" data-topics="edge alzheimers">
+                        <a class="pub-thumb" href="./assets/publications/ad-difflogic-transfer.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/ad-difflogic-transfer.webp"
+                                alt="Workflow for zero-shot cross-cohort transfer of clinical Alzheimer's EEG signatures using differentiable logic gate networks"
+                                width="640"
+                                height="446"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-ad-difflogic-transfer">
+                                <a href="https://doi.org/10.1016/j.compbiomed.2026.111981" target="_blank" rel="noopener noreferrer">Cross-Cohort Transfer of Clinical Alzheimer's EEG Signatures to Cognitively Healthy APOE-&epsilon;4 and PICALM rs3851179 Risk Carriers Using Differentiable Logic Gate Networks</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Valderrama, C.&nbsp;E., Smith, S.&nbsp;D.</p>
+                            <p class="pub-venue"><em>Computers in Biology and Medicine</em>, 2026</p>
+                            <p class="pub-tldr">A differentiable logic gate network trained on clinical Alzheimer's EEG matches neural baselines (80.9% balanced accuracy) at 7.4&times; smaller size and 0.22&nbsp;ms latency on a 7&nbsp;W CPU, transferring zero-shot to score preclinical APOE-&epsilon;4/PICALM risk carriers.</p>
+                            <p class="pub-links">
+                                <a id="pub-ad-difflogic-transfer-paper" href="https://doi.org/10.1016/j.compbiomed.2026.111981" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-ad-difflogic-transfer-paper pub-ad-difflogic-transfer">Paper</a>
+                                <a id="pub-ad-difflogic-transfer-code" href="https://github.com/Shyamal-Dharia/ad-difflogic-transfer" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-ad-difflogic-transfer-code pub-ad-difflogic-transfer">Code</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-ad-difflogic-transfer-bib" command="--copy" commandfor="bib-ad-difflogic-transfer" aria-labelledby="pub-ad-difflogic-transfer-bib pub-ad-difflogic-transfer">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-ad-difflogic-transfer" hidden>@article{dharia2026crosscohort,
+  title   = {Cross-Cohort Transfer of Clinical {Alzheimer's} {EEG} Signatures to Cognitively Healthy {APOE}-$\varepsilon$4 and {PICALM} rs3851179 Risk Carriers Using Differentiable Logic Gate Networks},
+  author  = {Dharia, Shyamal Y. and Valderrama, Camilo E. and Smith, Stephen D.},
+  journal = {Computers in Biology and Medicine},
+  volume  = {217},
+  pages   = {111981},
+  year    = {2026},
+  doi     = {10.1016/j.compbiomed.2026.111981}
+}</pre>
+                        </div>
+                    </article>
 
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/Dual-Transformer%20Cross-Attention%20Framework%20for%20Alzheimer's%20Disease%20Detection%20Via%20dPTE-Guided%20EEG%20Channel%20Selection%20and%20Multi-Modal%20Integration.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/dual-transformer.webp"
-                            alt="Visualization for dual-transformer multimodal Alzheimer's disease detection model"
-                            width="640"
-                            height="213"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://www.sciencedirect.com/science/article/pii/S1746809425009012" target="_blank" rel="noopener noreferrer">Dual-Transformer Cross-Attention Framework for Alzheimer's Disease Detection Via dPTE-Guided EEG Channel Selection and Multi-Modal Integration</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Liu, Q., Smith, S.&nbsp;D., Valderrama Cuadros, C.&nbsp;E.</p>
-                        <p class="pub-venue"><em>Biomedical Signal Processing and Control</em>, 2025</p>
-                        <p class="pub-tldr">Cross-attention fusion of connectivity (dPTE) and spectral (DE) features detects Alzheimer's disease from just 6 EEG channels at 84.9% F1, comparable to full-channel state of the art.</p>
-                        <p class="pub-links">
-                            <a href="https://doi.org/10.1016/j.bspc.2025.108390" target="_blank" rel="noopener noreferrer">Paper</a>
-                            <a href="https://github.com/Shyamal-Dharia/EEG-Phase-Entropy" target="_blank" rel="noopener noreferrer">Code</a>
-                        </p>
-                    </div>
-                </article>
+                    <article class="publication" data-topics="alzheimers">
+                        <a class="pub-thumb" href="./assets/publications/Dwell-Time.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/dwell-time.webp"
+                                alt="Visualization from APOE and PICALM dynamic functional connectivity dwell-time study"
+                                width="640"
+                                height="192"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-dwell-time">
+                                <a href="https://doi.org/10.1088/1741-2552/ae4926" target="_blank" rel="noopener noreferrer">Exploring the interaction of APOE-&epsilon;4 and PICALM rs3851179 with dynamic functional connectivity in healthy middle-aged adults at risk for Alzheimer's disease</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Valderrama, C.&nbsp;E., Liu, Q., Smith, S.&nbsp;D.</p>
+                            <p class="pub-venue"><em>Journal of Neural Engineering</em>, 2026</p>
+                            <p class="pub-tldr">Cognitively healthy adults carrying APOE-&epsilon;4 spend significantly less time in left-hemisphere hub connectivity states in resting-state fMRI, a candidate marker of Alzheimer's risk before symptoms appear.</p>
+                            <p class="pub-links">
+                                <a id="pub-dwell-time-paper" href="https://doi.org/10.1088/1741-2552/ae4926" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-dwell-time-paper pub-dwell-time">Paper</a>
+                                <a id="pub-dwell-time-code" href="https://github.com/Shyamal-Dharia/APOE-PICALM-dFC-dwell-time" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-dwell-time-code pub-dwell-time">Code</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-dwell-time-bib" command="--copy" commandfor="bib-dwell-time" aria-labelledby="pub-dwell-time-bib pub-dwell-time">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-dwell-time" hidden>@article{dharia2026dwelltime,
+  title   = {Exploring the interaction of {APOE}-$\varepsilon$4 and {PICALM} rs3851179 with dynamic functional connectivity in healthy middle-aged adults at risk for {Alzheimer's} disease},
+  author  = {Dharia, Shyamal Y. and Valderrama, Camilo E. and Liu, Qian and Smith, Stephen D.},
+  journal = {Journal of Neural Engineering},
+  year    = {2026},
+  doi     = {10.1088/1741-2552/ae4926}
+}</pre>
+                        </div>
+                    </article>
+
+                    <article class="publication" data-topics="alzheimers">
+                        <a class="pub-thumb" href="./assets/publications/AD_gene.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/ad-gene.webp"
+                                alt="Visualization for EEG and psychometric modeling of Alzheimer's genetic risk"
+                                width="640"
+                                height="326"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-ad-gene">
+                                <a href="https://doi.org/10.1109/JBHI.2025.3639217" target="_blank" rel="noopener noreferrer">A Novel Approach for the Early Identification of Genetic Risk Factors for Alzheimer's Disease Using EEG and Psychometric Data</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Liu, Q., Smith, S.&nbsp;D., Valderrama Cuadros, C.&nbsp;E.</p>
+                            <p class="pub-venue"><em>IEEE Journal of Biomedical and Health Informatics</em>, 2025</p>
+                            <p class="pub-tldr">A CNN on EEG and psychometric scores predicts Alzheimer's genetic risk without a genetic test (72.2% F1 for non-carriers vs. APOE-&epsilon;4/PICALM risk carriers); Grad-CAM shows EEG features carry most of the signal.</p>
+                            <p class="pub-note">
+                                Figure note: the illustration featuring a face with an EEG headset was designed by Vansh Patel (arguably the best-designed part of the paper).
+                            </p>
+                            <p class="pub-links">
+                                <a id="pub-ad-gene-paper" href="https://doi.org/10.1109/JBHI.2025.3639217" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-ad-gene-paper pub-ad-gene">Paper</a>
+                                <a id="pub-ad-gene-code" href="https://github.com/Shyamal-Dharia/EEG-Psycho-Genes-AD" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-ad-gene-code pub-ad-gene">Code</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-ad-gene-bib" command="--copy" commandfor="bib-ad-gene" aria-labelledby="pub-ad-gene-bib pub-ad-gene">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-ad-gene" hidden>@article{dharia2025genetic,
+  title   = {A Novel Approach for the Early Identification of Genetic Risk Factors for {Alzheimer's} Disease Using {EEG} and Psychometric Data},
+  author  = {Dharia, Shyamal Y. and Liu, Qian and Smith, Stephen D. and Valderrama Cuadros, Camilo E.},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  year    = {2025},
+  doi     = {10.1109/JBHI.2025.3639217}
+}</pre>
+                        </div>
+                    </article>
+
+                    <article class="publication" data-topics="affect">
+                        <a class="pub-thumb" href="./assets/publications/ASMR.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/asmr.webp"
+                                alt="Visualization for ASMR biomarker analysis using resting-state EEG"
+                                width="640"
+                                height="290"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-asmr">
+                                <a href="https://doi.org/10.1109/JBHI.2025.3612301" target="_blank" rel="noopener noreferrer">Fractal Dimension of Resting-State EEG as a Biomarker for Autonomous Sensory Meridian Response (ASMR)</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Valderrama Cuadros, C.&nbsp;E., Liu, Q., Fredborg, B.&nbsp;K., Desroches, A.&nbsp;S., Smith, S.&nbsp;D.</p>
+                            <p class="pub-venue"><em>IEEE Journal of Biomedical and Health Informatics</em>, 2025 &middot; Oral at BHI 2025</p>
+                            <p class="pub-tldr">ASMR-sensitive people show a distinct resting-state EEG signature (lower delta/theta and higher alpha fractal complexity), which a Transformer uses to identify them at 82.6% F1.</p>
+                            <p class="pub-links">
+                                <a id="pub-asmr-paper" href="https://doi.org/10.1109/JBHI.2025.3612301" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-asmr-paper pub-asmr">Paper</a>
+                                <a id="pub-asmr-code" href="https://github.com/Shyamal-Dharia/Fractal-Dimension-of-Resting-State-EEG-as-a-Biomarker-for-Autonomous-Sensory-Meridian-Response-ASMR-/tree/main" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-asmr-code pub-asmr">Code</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-asmr-bib" command="--copy" commandfor="bib-asmr" aria-labelledby="pub-asmr-bib pub-asmr">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-asmr" hidden>@article{dharia2025asmr,
+  title   = {Fractal Dimension of Resting-State {EEG} as a Biomarker for Autonomous Sensory Meridian Response ({ASMR})},
+  author  = {Dharia, Shyamal Y. and Valderrama Cuadros, Camilo E. and Liu, Qian and Fredborg, Beverley K. and Desroches, Amy S. and Smith, Stephen D.},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  year    = {2025},
+  doi     = {10.1109/JBHI.2025.3612301}
+}</pre>
+                        </div>
+                    </article>
+
+                    <article class="publication" data-topics="alzheimers">
+                        <a class="pub-thumb" href="./assets/publications/Dual-Transformer%20Cross-Attention%20Framework%20for%20Alzheimer's%20Disease%20Detection%20Via%20dPTE-Guided%20EEG%20Channel%20Selection%20and%20Multi-Modal%20Integration.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/dual-transformer.webp"
+                                alt="Visualization for dual-transformer multimodal Alzheimer's disease detection model"
+                                width="640"
+                                height="213"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-dual-transformer">
+                                <a href="https://doi.org/10.1016/j.bspc.2025.108390" target="_blank" rel="noopener noreferrer">Dual-Transformer Cross-Attention Framework for Alzheimer's Disease Detection Via dPTE-Guided EEG Channel Selection and Multi-Modal Integration</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Liu, Q., Smith, S.&nbsp;D., Valderrama Cuadros, C.&nbsp;E.</p>
+                            <p class="pub-venue"><em>Biomedical Signal Processing and Control</em>, 2025</p>
+                            <p class="pub-tldr">Cross-attention fusion of connectivity (dPTE) and spectral (DE) features detects Alzheimer's disease from just 6 EEG channels at 84.9% F1, comparable to full-channel state of the art.</p>
+                            <p class="pub-links">
+                                <a id="pub-dual-transformer-paper" href="https://doi.org/10.1016/j.bspc.2025.108390" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-dual-transformer-paper pub-dual-transformer">Paper</a>
+                                <a id="pub-dual-transformer-code" href="https://github.com/Shyamal-Dharia/EEG-Phase-Entropy" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-dual-transformer-code pub-dual-transformer">Code</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-dual-transformer-bib" command="--copy" commandfor="bib-dual-transformer" aria-labelledby="pub-dual-transformer-bib pub-dual-transformer">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-dual-transformer" hidden>@article{dharia2025dualtransformer,
+  title   = {Dual-Transformer Cross-Attention Framework for {Alzheimer's} Disease Detection Via {dPTE}-Guided {EEG} Channel Selection and Multi-Modal Integration},
+  author  = {Dharia, Shyamal Y. and Liu, Qian and Smith, Stephen D. and Valderrama Cuadros, Camilo E.},
+  journal = {Biomedical Signal Processing and Control},
+  pages   = {108390},
+  year    = {2025},
+  doi     = {10.1016/j.bspc.2025.108390}
+}</pre>
+                        </div>
+                    </article>
+                </div>
             </div>
 
-            <h3 class="publication-subheading">Other publications</h3>
-            <div class="publication-list">
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/Bipartite%20Graph%20Adversarial%20Network.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/bipartite-gan.webp"
-                            alt="Visualization for bipartite graph adversarial network for emotion recognition"
-                            width="640"
-                            height="206"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://doi.org/10.1109/JBHI.2025.3570187" target="_blank" rel="noopener noreferrer">Bipartite Graph Adversarial Network for Subject-Independent Emotion Recognition</a>
-                        </p>
-                        <p class="pub-authors">Niaki, M., <strong class="me">Dharia, S.&nbsp;Y.</strong>, Chen, Y., Valderrama Cuadros, C.&nbsp;E.</p>
-                        <p class="pub-venue"><em>IEEE Journal of Biomedical and Health Informatics</em>, 2025</p>
-                        <p class="pub-tldr">Adds bipartite graph layers to a domain-adversarial network to reduce cross-subject EEG variability, reaching 77&ndash;91% accuracy across five SEED benchmarks, on par with or above state of the art.</p>
-                        <p class="pub-links">
-                            <a href="https://doi.org/10.1109/JBHI.2025.3570187" target="_blank" rel="noopener noreferrer">Paper</a>
-                        </p>
-                    </div>
-                </article>
+            <div class="publication-group">
+                <h3 class="publication-subheading">Other publications</h3>
+                <div class="publication-list">
+                    <article class="publication" data-topics="affect">
+                        <a class="pub-thumb" href="./assets/publications/Bipartite%20Graph%20Adversarial%20Network.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/bipartite-gan.webp"
+                                alt="Visualization for bipartite graph adversarial network for emotion recognition"
+                                width="640"
+                                height="206"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-bipartite-gan">
+                                <a href="https://doi.org/10.1109/JBHI.2025.3570187" target="_blank" rel="noopener noreferrer">Bipartite Graph Adversarial Network for Subject-Independent Emotion Recognition</a>
+                            </p>
+                            <p class="pub-authors">Niaki, M., <strong class="me">Dharia, S.&nbsp;Y.</strong>, Chen, Y., Valderrama Cuadros, C.&nbsp;E.</p>
+                            <p class="pub-venue"><em>IEEE Journal of Biomedical and Health Informatics</em>, 2025</p>
+                            <p class="pub-tldr">Adds bipartite graph layers to a domain-adversarial network to reduce cross-subject EEG variability, reaching 77&ndash;91% accuracy across five SEED benchmarks, on par with or above state of the art.</p>
+                            <p class="pub-links">
+                                <a id="pub-bipartite-gan-paper" href="https://doi.org/10.1109/JBHI.2025.3570187" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-bipartite-gan-paper pub-bipartite-gan">Paper</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-bipartite-gan-bib" command="--copy" commandfor="bib-bipartite-gan" aria-labelledby="pub-bipartite-gan-bib pub-bipartite-gan">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-bipartite-gan" hidden>@article{niaki2025bipartite,
+  title   = {Bipartite Graph Adversarial Network for Subject-Independent Emotion Recognition},
+  author  = {Niaki, Marzieh and Dharia, Shyamal Y. and Chen, Y. and Valderrama Cuadros, Camilo E.},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  year    = {2025},
+  doi     = {10.1109/JBHI.2025.3570187}
+}</pre>
+                        </div>
+                    </article>
 
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/Leveraging%20Machine%20Learning%20and%20Threshold-Free%20Cluster%20Enchancement%20to%20Unravel%20Perecption%20of%20Emotion%20and%20Implied%20Movement.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/tfce-emotion.webp"
-                            alt="Visualization for machine learning analysis of emotion and implied movement perception"
-                            width="640"
-                            height="284"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://ieeexplore.ieee.org/document/10913664" target="_blank" rel="noopener noreferrer">Leveraging Machine Learning and Threshold-Free Cluster Enhancement to Unravel Perception of Emotion and Implied Movement</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Hojjati, M., Camorlinga, S.&nbsp;G., Smith, S.&nbsp;D., Desroches, A.&nbsp;S.</p>
-                        <p class="pub-venue"><em>Proceedings of the IEEE EMBS International Conference on Biomedical and Health Informatics (BHI)</em>, 2024</p>
-                        <p class="pub-tldr">EEG study of 30 participants on how implied motion shapes emotion perception, with a transformer-based model that predicts subjective intensity ratings from EEG features.</p>
-                        <p class="pub-links">
-                            <a href="https://doi.org/10.1109/BHI62660.2024.10913664" target="_blank" rel="noopener noreferrer">Paper</a>
-                        </p>
-                    </div>
-                </article>
+                    <article class="publication" data-topics="affect">
+                        <a class="pub-thumb" href="./assets/publications/Leveraging%20Machine%20Learning%20and%20Threshold-Free%20Cluster%20Enchancement%20to%20Unravel%20Perecption%20of%20Emotion%20and%20Implied%20Movement.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/tfce-emotion.webp"
+                                alt="Visualization for machine learning analysis of emotion and implied movement perception"
+                                width="640"
+                                height="284"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-tfce-emotion">
+                                <a href="https://doi.org/10.1109/BHI62660.2024.10913664" target="_blank" rel="noopener noreferrer">Leveraging Machine Learning and Threshold-Free Cluster Enhancement to Unravel Perception of Emotion and Implied Movement</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Hojjati, M., Camorlinga, S.&nbsp;G., Smith, S.&nbsp;D., Desroches, A.&nbsp;S.</p>
+                            <p class="pub-venue"><em>Proceedings of the IEEE EMBS International Conference on Biomedical and Health Informatics (BHI)</em>, 2024</p>
+                            <p class="pub-tldr">EEG study of 30 participants on how implied motion shapes emotion perception, with a transformer-based model that predicts subjective intensity ratings from EEG features.</p>
+                            <p class="pub-links">
+                                <a id="pub-tfce-emotion-paper" href="https://doi.org/10.1109/BHI62660.2024.10913664" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-tfce-emotion-paper pub-tfce-emotion">Paper</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-tfce-emotion-bib" command="--copy" commandfor="bib-tfce-emotion" aria-labelledby="pub-tfce-emotion-bib pub-tfce-emotion">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-tfce-emotion" hidden>@inproceedings{dharia2024tfce,
+  title     = {Leveraging Machine Learning and Threshold-Free Cluster Enhancement to Unravel Perception of Emotion and Implied Movement},
+  author    = {Dharia, Shyamal Y. and Hojjati, Mahdis and Camorlinga, Sergio G. and Smith, Stephen D. and Desroches, Amy S.},
+  booktitle = {IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI)},
+  year      = {2024},
+  doi       = {10.1109/BHI62660.2024.10913664}
+}</pre>
+                        </div>
+                    </article>
 
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/dataset_independent_channel_selection_2.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/channel-selection.webp"
-                            alt="Visualization for dataset-independent EEG channel selection"
-                            width="640"
-                            height="317"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://ieeexplore.ieee.org/document/10782444" target="_blank" rel="noopener noreferrer">Dataset-Independent EEG Channel Selection for Emotion Recognition</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Camorlinga, S.&nbsp;G., Valderrama Cuadros, C.&nbsp;E., Hojjati, M.</p>
-                        <p class="pub-venue"><em>Proceedings of the IEEE Engineering in Medicine and Biology Society (EMBC)</em>, 2024</p>
-                        <p class="pub-tldr">Channels selected on SEED-V transfer to SEED-IV: 75.4% accuracy with 30 of 62 channels vs. 77.0% with all of them, a step toward lighter everyday EEG devices.</p>
-                        <p class="pub-links">
-                            <a href="https://doi.org/10.1109/EMBC53108.2024.10782444" target="_blank" rel="noopener noreferrer">Paper</a>
-                        </p>
-                    </div>
-                </article>
+                    <article class="publication" data-topics="affect">
+                        <a class="pub-thumb" href="./assets/publications/dataset_independent_channel_selection_2.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/channel-selection.webp"
+                                alt="Visualization for dataset-independent EEG channel selection"
+                                width="640"
+                                height="317"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-channel-selection">
+                                <a href="https://doi.org/10.1109/EMBC53108.2024.10782444" target="_blank" rel="noopener noreferrer">Dataset-Independent EEG Channel Selection for Emotion Recognition</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Camorlinga, S.&nbsp;G., Valderrama Cuadros, C.&nbsp;E., Hojjati, M.</p>
+                            <p class="pub-venue"><em>Proceedings of the IEEE Engineering in Medicine and Biology Society (EMBC)</em>, 2024</p>
+                            <p class="pub-tldr">Channels selected on SEED-V transfer to SEED-IV: 75.4% accuracy with 30 of 62 channels vs. 77.0% with all of them, a step toward lighter everyday EEG devices.</p>
+                            <p class="pub-links">
+                                <a id="pub-channel-selection-paper" href="https://doi.org/10.1109/EMBC53108.2024.10782444" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-channel-selection-paper pub-channel-selection">Paper</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-channel-selection-bib" command="--copy" commandfor="bib-channel-selection" aria-labelledby="pub-channel-selection-bib pub-channel-selection">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-channel-selection" hidden>@inproceedings{dharia2024channel,
+  title     = {Dataset-Independent {EEG} Channel Selection for Emotion Recognition},
+  author    = {Dharia, Shyamal Y. and Camorlinga, Sergio G. and Valderrama Cuadros, Camilo E. and Hojjati, Mahdis},
+  booktitle = {46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
+  year      = {2024},
+  doi       = {10.1109/EMBC53108.2024.10782444}
+}</pre>
+                        </div>
+                    </article>
 
-                <article class="publication">
-                    <a class="pub-thumb" href="./assets/publications/Multimodal%20Deep%20Learning%20Model%20for%20Subject-Independent%20EEG-based%20Emotion%20Recognition.png" target="_blank" rel="noopener noreferrer" aria-label="View full figure">
-                        <img
-                            src="./assets/publications/thumbs/multimodal-emotion.webp"
-                            alt="Visualization for multimodal deep learning model for EEG-based emotion recognition"
-                            width="637"
-                            height="369"
-                            loading="lazy"
-                        >
-                    </a>
-                    <div class="pub-details">
-                        <p class="pub-title">
-                            <a href="https://ieeexplore.ieee.org/document/10289007" target="_blank" rel="noopener noreferrer">Multimodal Deep Learning Model for Subject-Independent EEG-based Emotion Recognition</a>
-                        </p>
-                        <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Valderrama Cuadros, C.&nbsp;E., Camorlinga, S.&nbsp;G.</p>
-                        <p class="pub-venue"><em>Proceedings of the IEEE Canadian Conference on Electrical and Computer Engineering (CCECE)</em>, 2023</p>
-                        <p class="pub-tldr">Attention-based fusion of EEG and eye-movement features for subject-independent emotion recognition: 67.3% accuracy on SEED-IV and 72.3% on SEED-V.</p>
-                        <p class="pub-links">
-                            <a href="https://doi.org/10.1109/CCECE58730.2023.10289007" target="_blank" rel="noopener noreferrer">Paper</a>
-                        </p>
-                    </div>
-                </article>
+                    <article class="publication" data-topics="affect">
+                        <a class="pub-thumb" href="./assets/publications/Multimodal%20Deep%20Learning%20Model%20for%20Subject-Independent%20EEG-based%20Emotion%20Recognition.png" target="_blank" rel="noopener noreferrer">
+                            <img
+                                src="./assets/publications/thumbs/multimodal-emotion.webp"
+                                alt="Visualization for multimodal deep learning model for EEG-based emotion recognition"
+                                width="637"
+                                height="369"
+                                loading="lazy"
+                            >
+                        </a>
+                        <div class="pub-details">
+                            <p class="pub-title" id="pub-multimodal-emotion">
+                                <a href="https://doi.org/10.1109/CCECE58730.2023.10289007" target="_blank" rel="noopener noreferrer">Multimodal Deep Learning Model for Subject-Independent EEG-based Emotion Recognition</a>
+                            </p>
+                            <p class="pub-authors"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Valderrama Cuadros, C.&nbsp;E., Camorlinga, S.&nbsp;G.</p>
+                            <p class="pub-venue"><em>Proceedings of the IEEE Canadian Conference on Electrical and Computer Engineering (CCECE)</em>, 2023</p>
+                            <p class="pub-tldr">Attention-based fusion of EEG and eye-movement features for subject-independent emotion recognition: 67.3% accuracy on SEED-IV and 72.3% on SEED-V.</p>
+                            <p class="pub-links">
+                                <a id="pub-multimodal-emotion-paper" href="https://doi.org/10.1109/CCECE58730.2023.10289007" target="_blank" rel="noopener noreferrer" aria-labelledby="pub-multimodal-emotion-paper pub-multimodal-emotion">Paper</a>
+                                <span class="copy-wrap">
+                                    <button type="button" class="pub-copy-btn" id="pub-multimodal-emotion-bib" command="--copy" commandfor="bib-multimodal-emotion" aria-labelledby="pub-multimodal-emotion-bib pub-multimodal-emotion">
+                                        <span>BibTeX</span>
+                                    </button>
+                                    <span class="copy-tip" role="status"></span>
+                                </span>
+                            </p>
+                            <pre class="bib-source" id="bib-multimodal-emotion" hidden>@inproceedings{dharia2023multimodal,
+  title     = {Multimodal Deep Learning Model for Subject-Independent {EEG}-based Emotion Recognition},
+  author    = {Dharia, Shyamal Y. and Valderrama Cuadros, Camilo E. and Camorlinga, Sergio G.},
+  booktitle = {IEEE Canadian Conference on Electrical and Computer Engineering (CCECE)},
+  year      = {2023},
+  doi       = {10.1109/CCECE58730.2023.10289007}
+}</pre>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <section class="section" aria-labelledby="news-heading">
+        <section class="section" id="translation" aria-labelledby="translation-heading">
+            <h2 id="translation-heading" class="section-heading">Translation, Patents &amp; Working Papers</h2>
+
+            <h3 class="publication-subheading">Prototypes &amp; intellectual property</h3>
+            <ul class="record-list" role="list">
+                <li class="record-item">
+                    <div class="record-header">
+                        <span class="record-title">NeuroScreen &mdash; Resting-State EEG Decision-Support for Cognitive Screening</span>
+                        <span class="record-badge">Mitacs Labs4 Prototype</span>
+                    </div>
+                    <p class="record-meta">Mitacs Business Strategy Intern, Labs4 TRL-UP Commercialization Program &middot; Red River College Polytechnic, 2026</p>
+                    <p class="record-summary">Built a 16-channel OpenBCI acquisition and edge-scoring prototype with electrode impedance checks, Alzheimer's disease EEG signature comparison, and automated clinician-facing report generation.</p>
+                </li>
+                <li class="record-item">
+                    <div class="record-header">
+                        <span class="record-title">Systems and Methods for Computer Implemented Assessment of Emotional Regulation Using EEG Metrics</span>
+                        <span class="record-badge">PCT Patent Pending</span>
+                    </div>
+                    <p class="record-meta">Camorlinga, S.&nbsp;G., Hojjati, M., <strong class="me">Dharia, S.&nbsp;Y.</strong>, Smith, S.&nbsp;D., Desroches, A.&nbsp;S. &middot; <em>International PCT Application PCT/CA2026/050915</em> (2026) &middot; US Provisional 63/840,338 (2025)</p>
+                </li>
+            </ul>
+
+            <h3 class="publication-subheading">Under review</h3>
+            <ul class="record-list" role="list">
+                <li class="record-item">
+                    <div class="record-header">
+                        <span class="record-title">Zero-Shot Harmonization of Multi-Site Resting-State fMRI with Joint-Embedding Predictive Architectures</span>
+                        <span class="record-badge">Under Review</span>
+                    </div>
+                    <p class="record-meta"><strong class="me">Dharia, S.&nbsp;Y.</strong>, Smith, S.&nbsp;D., Valderrama, C.&nbsp;E. &middot; <em>Journal submission</em></p>
+                </li>
+                <li class="record-item">
+                    <div class="record-header">
+                        <span class="record-title">Uncertainty-Guided Gate Geometry for Low-Complexity Differentiable Logic Networks</span>
+                        <span class="record-badge">Under Review</span>
+                    </div>
+                    <p class="record-meta">Yassin, M.&nbsp;Y.&nbsp;M., <strong class="me">Dharia, S.&nbsp;Y.</strong>, Taha, M., Valderrama, C.&nbsp;E., Smith, S.&nbsp;D. &middot; <em>IEEE ICASSP 2027 submission</em></p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section" id="news" aria-labelledby="news-heading">
             <h2 id="news-heading" class="section-heading">News</h2>
-            <ul class="news-list">
+            <ul class="news-list" role="list">
+                <li class="news-item">
+                    <span class="news-date">2026</span>
+                    <p class="news-text">
+                        Published two new first-author journal articles in <em>Journal of Neural Engineering</em>
+                        (<a href="https://doi.org/10.1088/1741-2552/aecba8" target="_blank" rel="noopener noreferrer">inter-subject EEG synchrony across SEED</a>)
+                        and <em>Computers in Biology and Medicine</em>
+                        (<a href="https://doi.org/10.1016/j.compbiomed.2026.111981" target="_blank" rel="noopener noreferrer">zero-shot DiffLogic transfer for Alzheimer's genetic risk</a>).
+                    </p>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2026</span>
+                    <p class="news-text">
+                        Co-wrote an awarded <strong>Digital Research Alliance of Canada (Compute Canada) RRG</strong> allocation ($68,616 in-kind: 65 RGU-years of Trillium GPU compute and 60&nbsp;TB storage) with Dr.&nbsp;C.&nbsp;E.&nbsp;Valderrama and InteraXon for EEG foundation model research.
+                    </p>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2026</span>
+                    <p class="news-text">
+                        Led the awarded <strong>Mitacs Labs4 TRL-UP</strong> commercialization project for <strong>NeuroScreen</strong> at Red River College Polytechnic, and led our team to the <strong>Best Presentation Award</strong> at the Prairie AI Hackathon.
+                    </p>
+                </li>
                 <li class="news-item">
                     <span class="news-date">2026</span>
                     <p class="news-text">
@@ -308,22 +633,257 @@
                 </li>
                 <li class="news-item">
                     <span class="news-date">2026</span>
-                    <p class="news-text">Serving as an Associate Editor for EMBC 2026.</p>
-                </li>
-                <li class="news-item">
-                    <span class="news-date">2026</span>
-                    <p class="news-text">Contributed to an awarded NSERC Alliance grant proposal involving the University of Winnipeg and InteraXon.</p>
-                </li>
-                <li class="news-item">
-                    <span class="news-date">2026</span>
-                    <p class="news-text">Contributed to an awarded UWinnipeg Major Research Grant proposal supporting direct research costs and laboratory operations.</p>
+                    <p class="news-text">
+                        Serving as an Associate Editor for <strong>IEEE EMBC 2026 and 2027</strong>, and contributed to awarded <strong>NSERC Alliance</strong> (with InteraXon) and <strong>UWinnipeg Major Research</strong> grant proposals.
+                    </p>
                 </li>
                 <li class="news-item">
                     <span class="news-date">2025</span>
-                    <p class="news-text">Graduated as a Graduate Student of Highest Distinction.</p>
+                    <p class="news-text">Graduated MSc in Applied Computer Science as a <strong>Graduate Student of Highest Distinction</strong>.</p>
                 </li>
             </ul>
         </section>
+
+        <footer class="site-footer">
+            <p>Shyamal Dharia &middot; The University of Winnipeg</p>
+        </footer>
     </main>
+
+    <dialog class="fig-dialog" id="fig-modal" closedby="any" aria-labelledby="fig-modal-title">
+        <div class="fig-dialog-head">
+            <h1 class="fig-dialog-title" id="fig-modal-title">Figure preview</h1>
+            <form method="dialog" class="fig-dialog-actions">
+                <a class="fig-dialog-raw" id="fig-modal-raw" href="#" target="_blank" rel="noopener noreferrer">Open full PNG &nearr;</a>
+                <button type="submit" class="fig-dialog-close" autofocus>Close</button>
+            </form>
+        </div>
+        <div class="fig-dialog-stage">
+            <img id="fig-modal-img" src="" alt="">
+        </div>
+    </dialog>
+
+    <script>
+        (() => {
+            /* 1. Color scheme toggle (system-aware two-state override) */
+            const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+            const themeBtn = document.getElementById("theme-toggle");
+            const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+            const readStoredScheme = () => {
+                try {
+                    const v = localStorage.getItem("color-scheme");
+                    return v === "light" || v === "dark" ? v : null;
+                } catch {
+                    return null;
+                }
+            };
+
+            if (themeBtn && schemeMeta) {
+                themeBtn.addEventListener("click", () => {
+                    const stored = readStoredScheme();
+                    const current =
+                        stored ??
+                        (schemeMeta.content === "light" || schemeMeta.content === "dark"
+                            ? schemeMeta.content
+                            : darkQuery.matches
+                              ? "dark"
+                              : "light");
+                    const target = current === "dark" ? "light" : "dark";
+                    const system = darkQuery.matches ? "dark" : "light";
+
+                    if (target === system) {
+                        try {
+                            localStorage.removeItem("color-scheme");
+                        } catch {}
+                        schemeMeta.content = "light dark";
+                    } else {
+                        try {
+                            localStorage.setItem("color-scheme", target);
+                        } catch {}
+                        schemeMeta.content = target;
+                    }
+                });
+
+                window.addEventListener("storage", (e) => {
+                    if (e.key === "color-scheme") {
+                        schemeMeta.content =
+                            e.newValue === "light" || e.newValue === "dark"
+                                ? e.newValue
+                                : "light dark";
+                    }
+                });
+            }
+
+            /* 2. Research topic filters */
+            const filterBtns = document.querySelectorAll(".pub-filter-btn[data-filter]");
+            const pubGroups = document.querySelectorAll(".publication-group");
+            const filterStatus = document.getElementById("pub-filter-status");
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const topic = btn.dataset.filter;
+                    filterBtns.forEach((b) =>
+                        b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+                    );
+
+                    let shownCount = 0;
+                    pubGroups.forEach((group) => {
+                        let groupCount = 0;
+                        group.querySelectorAll(".publication").forEach((item) => {
+                            const topics = (item.dataset.topics || "").split(/\s+/);
+                            const match = topic === "all" || topics.includes(topic);
+                            item.hidden = !match;
+                            if (match) {
+                                groupCount += 1;
+                                shownCount += 1;
+                            }
+                        });
+                        group.hidden = groupCount === 0;
+                    });
+
+                    if (filterStatus) {
+                        filterStatus.textContent = `Showing ${shownCount} publications`;
+                    }
+                });
+            });
+
+            /* 3. Native <dialog> figure lightbox + closedby fallback */
+            const figModal = document.getElementById("fig-modal");
+            const figTitle = document.getElementById("fig-modal-title");
+            const figImg = document.getElementById("fig-modal-img");
+            const figRaw = document.getElementById("fig-modal-raw");
+
+            if (figModal && figImg && figTitle) {
+                document.querySelectorAll("a.pub-thumb").forEach((link) => {
+                    link.addEventListener("click", (e) => {
+                        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                            return;
+                        }
+                        e.preventDefault();
+                        const thumb = link.querySelector("img");
+                        const article = link.closest(".publication");
+                        const titleEl = article ? article.querySelector(".pub-title") : null;
+                        const fullSrc = link.dataset.fullSrc || link.getAttribute("href");
+
+                        figImg.src = fullSrc;
+                        figImg.alt = thumb ? thumb.alt : "Publication figure";
+                        figTitle.textContent = titleEl ? titleEl.textContent.trim() : "Figure preview";
+                        if (figRaw) {
+                            if (link.dataset.fullSrc) {
+                                figRaw.hidden = true;
+                            } else {
+                                figRaw.hidden = false;
+                                figRaw.href = fullSrc;
+                            }
+                        }
+                        figModal.showModal();
+                    });
+                });
+
+                if (!("closedBy" in HTMLDialogElement.prototype)) {
+                    const outside = (e, d) => {
+                        const r = d.getBoundingClientRect();
+                        return (
+                            e.clientX < r.left ||
+                            e.clientX > r.right ||
+                            e.clientY < r.top ||
+                            e.clientY > r.bottom
+                        );
+                    };
+                    let pressedOutside = false;
+                    figModal.addEventListener("pointerdown", (e) => {
+                        pressedOutside = outside(e, figModal);
+                    });
+                    figModal.addEventListener("pointerup", (e) => {
+                        if (pressedOutside && outside(e, figModal)) {
+                            figModal.close();
+                        }
+                    });
+                }
+            }
+
+            /* 4. One-click BibTeX copy (Invoker Commands + click & clipboard fallbacks) */
+            const copyTimers = new WeakMap();
+            let lastAnnouncement = "";
+
+            const legacyCopy = (text) => {
+                const prev = document.activeElement;
+                const area = Object.assign(document.createElement("textarea"), { value: text });
+                area.setAttribute("readonly", "");
+                area.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+                document.body.append(area);
+                area.select();
+                try {
+                    return document.execCommand("copy");
+                } finally {
+                    area.remove();
+                    prev?.focus({ preventScroll: true });
+                }
+            };
+
+            const reportCopy = (button, ok) => {
+                const tip = button.nextElementSibling;
+                clearTimeout(copyTimers.get(button));
+                button.removeAttribute("data-copied");
+                button.removeAttribute("data-failed");
+                let msg = ok ? "Copied" : "Copy failed";
+                if (msg === lastAnnouncement) {
+                    msg += "\u00A0";
+                }
+                lastAnnouncement = msg;
+                if (tip) {
+                    tip.textContent = "";
+                }
+                void button.offsetWidth;
+                button.setAttribute(ok ? "data-copied" : "data-failed", "");
+                if (tip) {
+                    requestAnimationFrame(() => {
+                        tip.textContent = msg;
+                    });
+                }
+                copyTimers.set(
+                    button,
+                    setTimeout(() => {
+                        button.removeAttribute("data-copied");
+                        button.removeAttribute("data-failed");
+                        if (tip) {
+                            tip.textContent = "";
+                        }
+                    }, 2000)
+                );
+            };
+
+            const copyTarget = async (button, target) => {
+                const text = (target.hasAttribute("hidden") ? target.textContent : target.innerText).trim();
+                if (!text) return;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    reportCopy(button, true);
+                } catch {
+                    reportCopy(button, legacyCopy(text));
+                }
+            };
+
+            if ("CommandEvent" in window) {
+                document.addEventListener(
+                    "command",
+                    (e) => {
+                        if (e.command === "--copy") {
+                            copyTarget(e.source, e.target);
+                        }
+                    },
+                    true
+                );
+            } else {
+                document.addEventListener("click", (e) => {
+                    if (e.defaultPrevented) return;
+                    const btn = e.target.closest('button[command="--copy"]');
+                    if (!btn) return;
+                    const target = document.getElementById(btn.getAttribute("commandfor"));
+                    if (target) copyTarget(btn, target);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
